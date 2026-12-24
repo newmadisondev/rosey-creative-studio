@@ -50,6 +50,7 @@ void main(){
 const TURNS=10.5,COLS=1600,ROWS=36,still=matchMedia('(prefers-reduced-motion:reduce)');
 function grow(host){
   const cv=document.createElement('canvas'),gl=cv.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:false});
+  cv.style.cssText='display:block;width:100%;height:100%';host.style.aspectRatio='1'; // sized here too, in case an old stylesheet is cached
   const flat=()=>host.innerHTML='<img src="img/rose.webp" alt="" width="640" height="640">';
   if(!gl) return flat();
   const pr=gl.createProgram();
