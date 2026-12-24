@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rosey studio and shop model</title>
+<meta name="claude:search" content="A full multi-page website model for Rosey Creative Studio with separate pages for printing, workshops and calendar, shop, about and booking. Visitors estimate a shirt order with sliders, browse and filter products, fill a bag and book time. Photo-led with a dark workshop hero and rust accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="shared/core.css">
+<style>
+:root{--head:"Familjen Grotesk",system-ui,sans-serif;--r:4px;--soft:#efece4}
+body{font:17px/1.55 "Familjen Grotesk",system-ui,sans-serif}
+h1{font-size:clamp(42px,6.2vw,80px);font-weight:700;letter-spacing:-.025em}h2{font-size:clamp(32px,4.2vw,50px);font-weight:700;letter-spacing:-.02em}h3{font-size:24px;font-weight:700}
+.w{max-width:1280px;margin:auto;padding-inline:clamp(16px,3vw,40px)}.band{padding-block:clamp(48px,6.5vw,96px)}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #0002}header .w{display:flex;flex-wrap:wrap;align-items:center;gap:4px 26px;padding-block:8px}
+header .home{margin-right:auto}header img{width:122px}header nav{display:flex;gap:0 clamp(16px,2vw,24px);overflow-x:auto}header nav a{flex:none;min-height:44px;display:grid;align-items:center;text-decoration:none;font-weight:500;border-bottom:3px solid transparent}header nav a[aria-current]{border-color:var(--rust)}header button{min-height:44px;font-weight:700;padding:0 16px;background:var(--ink);color:#fff;border-radius:var(--r)}header i{font-style:normal}
+.view{display:none}.view.on{display:block}
+.hero{position:relative;background:#141110 url(img/films.jpg) 40% 30%/cover;color:#fff;min-height:min(78vh,720px);display:grid;align-items:end}.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#120f0ee0 5%,#120f0e80 55%,#120f0e30),linear-gradient(0deg,#120f0ed0,#0000 60%)}.hero .w{position:relative;width:100%;padding-block:56px}.hero h1{max-width:12ch}.hero p{max-width:46ch;margin:18px 0 26px;font-size:20px}.hero .ghost{color:#fff}.hero .btn{margin:0 8px 8px 0}
+.doors{display:grid;grid-template-columns:repeat(3,1fr)}.doors a{position:relative;display:grid;align-content:end;min-height:340px;color:#fff;text-decoration:none;padding:26px clamp(16px,3vw,40px);background-size:cover;background-position:center;isolation:isolate}.doors a::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#120f0ef0,#120f0e20 75%)}.doors a:hover::before{background:linear-gradient(0deg,#a9501cf5,#a9501c40)}.doors h2{font-size:38px}
+.split{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(28px,6vw,96px);align-items:start}.split p{margin-top:16px;max-width:56ch}
+.head{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between;align-items:end;margin-bottom:28px}
+.pagetop{padding-block:clamp(40px,5vw,72px) clamp(24px,3vw,40px)}.pagetop p{font-size:20px;max-width:54ch;margin-top:14px}
+.dark{background:#191514;color:#fff}.rust{background:var(--rust);color:#fff}.soft{background:var(--soft)}
+.dark .est .pick input:checked+span{background:var(--rust)}.dark .rng input{accent-color:#e08a55}.tot b{color:#f0a274;font-size:72px}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(24px,5vw,72px)}.svc li{border-top:2px solid var(--ink);padding:20px 0 34px;display:grid;grid-template-columns:1fr auto;gap:6px 20px}.svc h3{font-size:28px}.svc p{grid-column:1}.svc .from{grid-column:2;grid-row:1/3;text-align:right;font-size:15px;max-width:130px;line-height:1.3}.svc .from b{display:block;font-size:40px;line-height:1.05;color:var(--rust)}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:30px}.tiers li{padding:0 26px;border-left:1px solid #fff7}.tiers li:first-child{padding-left:0;border:0}.big{font-size:64px;font-weight:700;letter-spacing:-.03em;line-height:1.15}
+.wall{display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:300px 300px;gap:10px}.wall img{width:100%;height:100%;object-fit:cover}.wall img:first-child{grid-row:1/3}
+.goods{gap:32px 20px}.goods .pic{padding:24px}
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:30px clamp(24px,5vw,72px)}.quotes blockquote{margin:0;font-size:24px;line-height:1.35;font-weight:500}.quotes cite{display:block;font-style:normal;font-size:16px;margin-top:10px;font-weight:400}
+footer{background:#191514;color:#fff;padding-block:52px}footer .g{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px;margin-bottom:28px}footer img{width:200px}footer a{display:block;min-height:36px;text-decoration:none}footer a:hover{text-decoration:underline}
+@media(max-width:860px){.split,.svc,.quotes{grid-template-columns:1fr}.tiers{grid-template-columns:1fr;gap:22px}.tiers li{padding:0;border:0;border-top:1px solid #fff7;padding-top:16px}.doors{grid-template-columns:1fr}.doors a{min-height:210px}header nav{order:3;width:100%}html{scroll-padding-top:130px}}
+@media(max-width:700px){[data-calendar] .month{margin-inline:-16px;width:100vw;max-width:none}}@media(max-width:560px){.wall{grid-template-columns:1fr 1fr;grid-template-rows:auto auto}.wall img:first-child{grid-row:auto;grid-column:1/3}footer .g{grid-template-columns:1fr 1fr}footer .g>:first-child{grid-column:1/3}.goods{gap:22px 12px}.goods .pic{padding:12px}.goods button{grid-template-columns:1fr}.svc .from b{font-size:32px}}
+</style></head><body>
+<header><div class="w"><a class="home" href="#home"><img src="img/logo-short.svg" alt="Rosey Creative Studio, home" width="752" height="352"></a><nav aria-label="Main"><a href="#printing">Printing</a><a href="#workshops">Calendar</a><a href="#shop">Shop</a><a href="#about">About</a><a href="#book">Book</a></nav><button type="button" data-cart>Bag <i>0</i></button></div></header>
+<main>
+<div class="view on" id="v-home">
+ <section class="hero"><div class="w"><h1>Printed by hand in Spring Green</h1><p>Shirts, stitching and workshops from a small Wisconsin studio with seventeen years of ink on its hands.</p><a class="btn" href="#printing">Price a shirt order</a><a class="btn ghost" href="#workshops">See the calendar</a></div></section>
+ <section class="doors"><a href="#printing" style="background-image:url(img/press.jpg)"><h2>Print with us</h2>Shirts, totes, hats and team stores</a><a href="#workshops" style="background-image:url(img/exposure.jpg)"><h2>Learn with us</h2>Workshops and Tuesday nights</a><a href="#shop" style="background-image:url(img/pennant.jpg)"><h2>Shop</h2>Printed here, a few at a time</a></section>
+ <section class="band"><div class="w split"><div><h2>Next at the studio</h2><p>Click one for the details and to save a spot.</p><p><a class="btn ghost" href="#workshops">Open the full calendar</a></p></div><ul class="next" data-next="5"></ul></div></section>
+ <section class="band soft"><div class="w"><div class="head"><h2>New in the shop</h2><a class="btn ghost" href="#shop">See everything</a></div><div data-shop="4"></div></div></section>
+ <section class="band rust"><div class="w quotes"><blockquote>“They came through, the shirts were beautiful and a perfect match.”<cite>Amelia R.M.</cite></blockquote><blockquote>“My orders have always ended up on or before time, never over budget, and sometimes under.”<cite>Robin R.</cite></blockquote></div></section>
+</div>
+<div class="view" id="v-printing">
+ <section class="w pagetop"><h1>Printing</h1><p>Small runs and big ones, for local businesses, teams, schools and artists.</p></section>
+ <section class="band dark"><div class="w split"><div><h2>What will it cost?</h2><p>Slide the numbers for a quick estimate. The more you print, the less each one costs.</p><p>When it looks right, book a time and we’ll talk through the design.</p><p><a class="btn" href="#book">Talk about my order</a></p></div><div data-estimate></div></div></section>
+ <section class="band"><div class="w"><ul class="svc" data-services></ul></div></section>
+ <section class="w" style="padding-bottom:clamp(48px,6vw,96px)"><div class="wall"><img src="img/woodblocks.jpg" alt="Past designs printed on wood along the shop counter" width="1122" height="749" loading="lazy"><img src="img/pennant.jpg" alt="A River Valley pennant hanging in the shop" width="749" height="1122" loading="lazy"><img src="img/exposure.jpg" alt="Maryrose burning a screen on the exposure unit" width="1122" height="749" loading="lazy"></div></section>
+ <section class="band rust"><div class="w"><h2>Live printing at your event</h2><ul class="tiers" data-live></ul><p style="margin-top:24px">Shirts and totes are extra. You choose them ahead of time.</p></div></section>
+</div>
+<div class="view" id="v-workshops">
+ <section class="w pagetop"><h1>Workshops and calendar</h1><p>Every name on the calendar opens up with the time, the cost and a way to save your spot.</p></section>
+ <section class="w" style="padding-bottom:clamp(48px,6vw,96px)"><div data-calendar></div></section>
+ <section class="band soft"><div class="w split"><div><h2>Coming up</h2><p>Small groups, materials included, no experience needed.</p><p><a class="btn" href="#book">Book a private workshop</a></p></div><ul class="next" data-next="5" data-kind="workshop"></ul></div></section>
+</div>
+<div class="view" id="v-shop"><section class="w pagetop"><h1>Shop</h1></section><section class="w" style="padding-bottom:clamp(48px,6vw,96px)"><div data-shop data-filter></div></section></div>
+<div class="view" id="v-about">
+ <section class="w band split"><img src="img/maryrose.jpg" alt="Maryrose, founder and designer" width="749" height="1122"><div><h1>Hi, I’m Maryrose</h1><p>It started with a love of thrifted vintage T-shirts, and with road trips to State Street in Madison to find a good one. In school I’d beg my teacher for an art pass just to be in that space of art, mess, chaos and creation.</p><p>Seventeen years later I design most of what leaves this shop. We burn our own screens and print by hand on a manual press. You may have known us as Trillium Print Studio. Rosey Creative Studio is the same hands, with more room for workshops, collaboration and connection.</p><p>I’m also a certified life coach, Reiki practitioner, feng shui practitioner and interior designer. It all ends up in the room.</p><p><a class="btn" href="#book">Come by the studio</a></p></div></section>
+ <section class="w" style="padding-bottom:clamp(48px,6vw,96px)"><img src="img/studio.jpg" alt="Maryrose packing an order in the studio" width="1122" height="749" style="width:100%;max-height:620px;object-fit:cover" loading="lazy"></section>
+</div>
+<div class="view" id="v-book"><section class="w band split"><div><h1>Book a time</h1><p>Come by, call in, or hold a date for your event.</p><p><strong>(608) 588-0606</strong><br>hello@trillium.studio</p><p>133 N Lexington St<br>Spring Green, WI 53588</p></div><div data-booking></div></section></div>
+</main>
+<footer><div class="w"><div class="g"><div><img src="img/logo-white.svg" alt="Rosey Creative Studio" width="752" height="352"></div><div><a href="#printing">Printing</a><a href="#workshops">Workshops and calendar</a><a href="#shop">Shop</a><a href="#about">About</a></div><p>133 N Lexington St<br>Spring Green, WI 53588<br>(608) 588-0606</p></div><p class="fine">Preview for review. Prices, shop items and dates marked sample are placeholders. The Tuesday Creative Container is a real event.</p></div></footer>
+<script src="data/events.js"></script><script src="data/catalog.js"></script><script src="shared/core.js"></script><script type="module" src="shared/hot.js"></script>
+<script>
+{ const show=()=>{const h=location.hash.slice(1),v=document.getElementById('v-'+h)?h:'home';
+  document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id=='v-'+v));
+  document.querySelectorAll('header nav a').forEach(a=>a.hash=='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo({top:0,behavior:'instant'})};
+  addEventListener('hashchange',show);show(); }
+</script>
+</body></html>
