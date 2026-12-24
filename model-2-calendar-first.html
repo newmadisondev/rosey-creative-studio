@@ -14,7 +14,7 @@ header{background:#fff;color:var(--ink)}header .w{display:flex;flex-wrap:wrap;ga
 header img{width:150px;margin-right:auto}header a,header button{font:500 20px var(--head);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;gap:6px}header a:hover{color:var(--rust)}
 header nav{display:flex;flex-wrap:wrap;gap:0 24px}header i{font-style:normal;background:var(--rust);color:#fff;min-width:26px;text-align:center;padding:1px 6px;font-size:17px}
 .hero{position:relative;padding-block:28px 56px;overflow:hidden}
-.hero .r1,.hero .r2{position:absolute;pointer-events:none}.hero .r1{width:min(34vw,440px);right:-70px;top:-90px}.hero .r2{width:min(26vw,320px);left:-90px;bottom:-70px}
+.hero .rose3d{float:right;width:clamp(120px,20vw,230px);margin:-14px 0 -6px 16px}.hero .r2{position:absolute;pointer-events:none;width:min(26vw,320px);left:-90px;bottom:-70px}
 .hero .w{position:relative}.hero h1{font-size:clamp(28px,3.4vw,40px);font-weight:500;max-width:22ch;margin-bottom:18px}
 .poster{background:#fff;color:var(--ink);padding:clamp(12px,2.4vw,30px);box-shadow:0 0 0 1px #0002,14px 14px 0 #17301f}
 .poster .calbar h3{font-size:clamp(52px,9vw,112px);text-transform:uppercase;line-height:.95;color:var(--rust);font-weight:700}.poster .calbar small{color:var(--ink);font-weight:500}
@@ -34,8 +34,8 @@ footer{padding-block:44px}footer .g{display:flex;flex-wrap:wrap;gap:20px 60px;al
 <a class="skip" href="#calendar">Skip to the calendar</a>
 <header><div class="w"><img src="img/logo-short.svg" alt="Rosey Creative Studio" width="752" height="352"><nav aria-label="Main"><a href="#calendar">Calendar</a><a href="#workshops">Workshops</a><a href="#private">Private groups</a><a href="#printing">Shirts</a><a href="#shop">Shop</a><button type="button" data-cart>Bag <i>0</i></button></nav></div></header>
 <main>
-<section class="hero" id="calendar"><div class="r1" data-rose="#b7a967" data-paper="#234634"></div><div class="r2" data-rose="#a9501c" data-paper="#234634"></div>
-<div class="w"><h1>Come make something in Spring Green, Wisconsin.</h1><div class="poster" data-calendar></div></div></section>
+<section class="hero" id="calendar"><div class="r2" data-rose="#a9501c" data-paper="#234634"></div>
+<div class="w"><button class="rose3d" type="button" aria-label="Pause the turning rose"></button><h1>Come make something in Spring Green, Wisconsin.</h1><div class="poster" data-calendar></div></div></section>
 <section class="up band" id="workshops"><div class="w g"><div><h2>Workshops, no experience needed</h2><p>Small groups around one big table. Materials are included and everything you make goes home with you.</p><img src="img/films.jpg" alt="Hands holding a film positive ready to become a screen" width="1122" height="749"></div><ul class="next" data-next="6" data-kind="workshop"></ul></div></section>
 <section class="tue band"><div class="w g"><div><h2>Tuesday nights belong to the Creative Container</h2><p>Draw, paint, sew, bead. Bring the project you keep putting off or use the materials here. It’s a calm two hours with good people, for a suggested $20.</p><a class="btn" href="#calendar">See the dates</a></div><p class="n1">6 to 8<small>every Tuesday evening</small></p></div></section>
 <section class="priv band" id="private"><div class="w g"><div><h2>Book the studio for your people</h2><p>Birthdays, teams, bridal parties, a mom’s group that needs an afternoon out. Choose a time and we’ll plan the making around you.</p><p>The same form books a visit about shirts or live printing at your event.</p><p><strong>(608) 588-0606</strong><br>hello@trillium.studio</p><img src="img/studio.jpg" alt="Inside the studio: worktables, heat press and boxes of shirts" width="1122" height="749" loading="lazy"></div><div class="pane" data-booking></div></div></section>
@@ -44,5 +44,5 @@ footer{padding-block:44px}footer .g{display:flex;flex-wrap:wrap;gap:20px 60px;al
 <section class="who band"><div class="w g"><div><h2>Seventeen years of saying yes</h2><p>Maryrose built this shop on graphic tees and a manual press, back when it was called Trillium. She’s also a certified life coach, Reiki practitioner and feng shui practitioner, and Rosey is where all of it meets: making things, in a room that feels good, with people you like.</p><p>“They have a fabulous work ethic, and Mary can do almost any design request you might have.” Robin R.</p></div><img src="img/maryrose.jpg" alt="Maryrose, founder and designer" width="749" height="1122" loading="lazy"></div></section>
 </main>
 <footer><div class="w"><div class="g"><img src="img/logo-white.svg" alt="Rosey Creative Studio" width="752" height="352"><p>133 N Lexington St, Spring Green, Wisconsin<br>(608) 588-0606</p></div><p class="fine">Preview for review. Prices, shop items and dates marked sample are placeholders. The Tuesday Creative Container is a real event.</p></div></footer>
-<script src="data/events.js"></script><script src="data/catalog.js"></script><script src="shared/core.js"></script><script type="module" src="shared/hot.js"></script>
+<script src="data/events.js"></script><script src="data/catalog.js"></script><script src="shared/core.js"></script><script src="shared/rose.js"></script><script type="module" src="shared/hot.js"></script>
 </body></html>
