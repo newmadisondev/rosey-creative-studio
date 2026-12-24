@@ -1,4 +1,4 @@
-/* The animated Rosey rose: a polished metal flower that turns and slowly opens and closes.
+/* The animated Rosey rose: a polished scarlet flower that turns and slowly opens and closes.
    Put <button class="rose3d"></button> where it should appear. It draws itself in 3D, so there is
    no video to load. Clicking pauses it. Visitors who ask for less motion get a still rose,
    and browsers without 3D get img/rose.webp. */
@@ -26,32 +26,32 @@ void main(){
 }`;
 const FRAG=`
 precision highp float; varying vec3 N,P; varying vec2 U;
-// The room the metal reflects: warm light above, rust all round, deep green below.
+// The room the metal reflects: soft light above, scarlet all round, dark crimson below.
 vec3 room(vec3 r){
   float y=r.y+.14*sin(r.x*3.2+1.)+.06*sin(r.x*7.);   // bent bands give the melted-metal look
-  vec3 c=mix(vec3(.13,.04,.025),vec3(.62,.21,.08),smoothstep(-.55,.15,y));
-  c=mix(c,vec3(.86,.42,.22),smoothstep(.15,.6,y));
-  c=mix(c,vec3(.30,.09,.04),.8*smoothstep(.62,.74,y)*smoothstep(.95,.8,y));
-  c=mix(c,vec3(.10,.19,.12),.7*smoothstep(.35,.9,-y+.3*r.x)*smoothstep(12.,2.,U.y));
-  c=mix(c,vec3(.24,.07,.03),.7*smoothstep(.13,.0,abs(y+.08)));
-  c+=vec3(1.,.86,.72)*.95*smoothstep(.90,.985,dot(r,normalize(vec3(-.45,.72,.55))));
-  c+=vec3(.80,.66,.36)*.6*smoothstep(.88,.98,dot(r,normalize(vec3(.85,.15,.45))));
+  vec3 c=mix(vec3(.16,.0,.01),vec3(.74,.03,.02),smoothstep(-.55,.15,y));
+  c=mix(c,vec3(.98,.11,.05),smoothstep(.15,.6,y));
+  c=mix(c,vec3(.40,.0,.015),.8*smoothstep(.62,.74,y)*smoothstep(.95,.8,y));
+  c=mix(c,vec3(.30,.0,.02),.7*smoothstep(.35,.9,-y+.3*r.x)*smoothstep(12.,2.,U.y));
+  c=mix(c,vec3(.32,.0,.01),.7*smoothstep(.13,.0,abs(y+.08)));
+  c+=vec3(.9,.80,.76)*.9*smoothstep(.915,.99,dot(r,normalize(vec3(-.45,.72,.55))));
+  c+=vec3(.75,.25,.20)*.5*smoothstep(.88,.98,dot(r,normalize(vec3(.85,.15,.45))));
   return c;
 }
 void main(){
   vec3 n=normalize(N); if(n.z<0.) n=-n;
   vec3 c=room(reflect(vec3(0.,0.,-1.),n));
-  c+=vec3(.95,.5,.3)*.35*pow(1.-n.z,3.);
-  c=mix(c,vec3(.50,.13,.05),.45*smoothstep(14.,40.,U.y));   // the heart glows a deeper rust
+  c+=vec3(.95,.12,.08)*.3*pow(1.-n.z,3.);
+  c=mix(c,vec3(.58,.0,.015),.45*smoothstep(14.,40.,U.y));   // the heart glows a deeper red
   c*=mix(.3,1.,smoothstep(.25,.95,U.x));  // shade deep between the petals
-  c+=vec3(1.,.72,.5)*.28*smoothstep(.965,1.,U.x);
+  c+=vec3(1.,.30,.22)*.24*smoothstep(.965,1.,U.x);
   gl_FragColor=vec4(pow(c,vec3(.9)),1.);
 }`;
 const TURNS=10.5,COLS=1600,ROWS=36,still=matchMedia('(prefers-reduced-motion:reduce)');
 function grow(host){
   const cv=document.createElement('canvas'),gl=cv.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:false});
   cv.style.cssText='display:block;width:100%;height:100%';host.style.aspectRatio='1'; // sized here too, in case an old stylesheet is cached
-  const flat=()=>host.innerHTML='<img src="img/rose.webp" alt="" width="640" height="640">';
+  const flat=()=>host.innerHTML='<img src="img/rose.webp?v=3" alt="" width="640" height="640">';
   if(!gl) return flat();
   const pr=gl.createProgram();
   for(const [k,s] of [[gl.VERTEX_SHADER,VERT],[gl.FRAGMENT_SHADER,FRAG]]){const o=gl.createShader(k);gl.shaderSource(o,s);gl.compileShader(o);gl.attachShader(pr,o)}
