@@ -8,7 +8,7 @@ const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 const fmt=(d,o)=>d.toLocaleDateString('en-US',o);
 const clock=t=>{const[h,m]=t.split(':').map(Number);return[h%12||12,m?':'+pad(m):'',h<12?'a':'p']};
 const short=t=>clock(t).join(''), long=t=>{const[h,m,p]=clock(t);return`${h}${m} ${p}m`};
-const range=e=>e.start?`${long(e.start)} to ${long(e.end)}`:'All day';
+const range=e=>e.start?`${long(e.start)} to ${long(e.end)}`:'Time to come';
 const cash=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
 const today=key(new Date());
 
@@ -41,12 +41,13 @@ const art=p=>`<svg viewBox="0 0 200 200" role="img" aria-label="${p.name}, drawn
 /* ---------- events ---------- */
 const all=[];
 for(const e of window.ROSEY_EVENTS){
+  e.blurb??=window.ROSEY_SERIES[e.series];
   if(e.from)for(let d=day(e.from),end=day(e.until);d<=end;d=add(d,7))all.push({...e,on:key(d)});
   else if(e.to)for(let d=day(e.date),end=day(e.to);d<=end;d=add(d,1))all.push({...e,on:key(d)});
   else all.push({...e,on:e.date});
 }
 all.sort((a,b)=>(a.on+(a.start||'')).localeCompare(b.on+(b.start||'')));
-const priceOf=e=>e.kind=='closed'?'':e.donation?`$${e.price} suggested`:e.price?cash(e.price):'Free';
+const priceOf=e=>e.kind=='closed'?'':e.donation?`$${e.price} suggested`:e.price==null?'Price to come':e.price?cash(e.price):'Free';
 const upcoming=(n,f=()=>1)=>all.filter(e=>e.on>=today&&e.kind!='closed'&&f(e)).slice(0,n);
 const kinds={workshop:'Workshops',gathering:'Weekly group',open:'Open studio',closed:'Closed'};
 
@@ -57,7 +58,7 @@ const calendar=el=>{
     const m=key(at).slice(0,7), first=add(at,-at.getDay()), last=new Date(at.getFullYear(),at.getMonth()+1,0);
     const inMonth=all.filter(e=>e.on.startsWith(m)&&(only=='all'||e.kind==only||e.kind=='closed'));
     const busy=new Set(inMonth.filter(e=>e.kind!='closed').map(e=>day(e.on).getDay()));
-    const chip=e=>`<button type="button" class="ev ${e.kind}" data-ev="${e.id}|${e.on}">${e.start?`<b>${short(e.start)}</b> `:''}${e.name.replace('Embroidery','Embroid\u00ADery')}</button>`;
+    const chip=e=>`<button type="button" class="ev ${e.kind}" data-ev="${e.id}|${e.on}">${e.start?`<b>${short(e.start)}</b> `:e.kind=='closed'?'':'<b>Time TBA</b> '}${e.name.replace('Embroidery','Embroid\u00ADery')}</button>`;
     let rows='';
     for(let w=first;w<=last;w=add(w,7)){
       rows+='<tr>'+[0,1,2,3,4,5,6].map(i=>{const d=add(w,i),k=key(d),out=!k.startsWith(m);
@@ -68,7 +69,7 @@ const calendar=el=>{
       <div class="calnav"><button type="button" data-go="-1" aria-label="Previous month">‹</button><button type="button" data-go="0">Today</button><button type="button" data-go="1" aria-label="Next month">›</button></div>
       <div class="calview" role="group" aria-label="Calendar view"><button type="button" data-v="0" aria-pressed="${!list}">Month</button><button type="button" data-v="1" aria-pressed="${list}">List</button></div></div>
       <div class="calkeys" role="group" aria-label="Show">${[['all','Everything'],...Object.entries(kinds).slice(0,3)].map(([k,n])=>`<button type="button" class="k-${k}" data-k="${k}" aria-pressed="${only==k}">${n}</button>`).join('')}</div>
-      ${list?`<ul class="agenda">${agenda.map(e=>`<li><button type="button" data-ev="${e.id}|${e.on}"><span class="dt"><b>${day(e.on).getDate()}</b>${fmt(day(e.on),{weekday:'short'})}</span><span><strong>${e.name}</strong>${e.start?range(e):'Closed'}</span><em>${priceOf(e)}</em></button></li>`).join('')||'<li class="none">Nothing on the calendar yet this month.</li>'}</ul>`
+      ${list?`<ul class="agenda">${agenda.map(e=>`<li><button type="button" data-ev="${e.id}|${e.on}"><span class="dt"><b>${day(e.on).getDate()}</b>${fmt(day(e.on),{weekday:'short'})}</span><span><strong>${e.name}</strong>${e.kind=='closed'?'Closed':range(e)}</span><em>${priceOf(e)}</em></button></li>`).join('')||'<li class="none">Nothing on the calendar yet this month.</li>'}</ul>`
       :`<table class="month"><colgroup>${[0,1,2,3,4,5,6].map(i=>`<col class="${busy.has(i)?'busy':'quiet'}">`).join('')}</colgroup><thead><tr>${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'].map((d,i)=>`<th scope="col" data-l="${d[0]}"${busy.has(i)?'':' class="q"'}><span>${d.slice(0,3)}</span><span>${d.slice(3)}</span></th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>${inMonth.length?'':'<p class="none">Nothing on the calendar yet this month.</p>'}`}`;
   };
   el.addEventListener('click',x=>{
@@ -92,7 +93,7 @@ const X='<button type="button" class="x" data-x aria-label="Close">×</button>';
 const openEvent=(id,on)=>{
   const e=all.find(v=>v.id==id&&v.on==on); if(!e)return;
   const d=day(on), stamp=t=>on.replace(/-/g,'')+'T'+t.replace(':','')+'00';
-  const g=e.start&&'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:e.name+' at Rosey Creative Studio',dates:stamp(e.start)+'/'+stamp(e.end),ctz:'America/Chicago',location:R.address,details:e.blurb});
+  const g='https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:e.name+' at Rosey Creative Studio',dates:e.start?stamp(e.start)+'/'+stamp(e.end):on.replace(/-/g,'')+'/'+key(add(d,1)).replace(/-/g,''),ctz:'America/Chicago',location:R.address,details:e.blurb});
   box.innerHTML=`<div class="in ${e.kind}">${X}<p class="when">${fmt(d,{weekday:'long',month:'long',day:'numeric'})}</p><h2>${e.name}</h2>
     ${e.kind=='closed'?'':`<dl><div><dt>Time</dt><dd>${range(e)}</dd></div><div><dt>Cost</dt><dd>${priceOf(e)}</dd></div>${e.spots?`<div><dt>Group size</dt><dd>Up to ${e.spots}</dd></div>`:''}<div><dt>Where</dt><dd>133 N Lexington St</dd></div></dl>`}
     <p>${e.blurb}</p>

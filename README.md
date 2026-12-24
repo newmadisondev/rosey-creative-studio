@@ -19,6 +19,6 @@ There is no build step. Open a file through any web server, for example `npx ser
 ## Still to connect
 
 - Checkout, booking requests and RSVPs do not send anything yet.
-- Prices, products and events marked `sample: true` are placeholders. The Tuesday Creative Container is real.
+- Prices, products and events marked `sample: true` are placeholders. The Tuesday Creative Container and the ten Winter of Workshops Saturdays are real; the workshops still need times, prices and registration.
 - `img/logo*.svg` were traced from a small copy of the logo. Replace them with the original artwork.
 - Photos were captured from the current site at reduced size. Replace them with the originals.
