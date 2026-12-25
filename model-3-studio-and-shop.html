@@ -4,7 +4,7 @@
 <title>Rosey studio and shop model</title>
 <meta name="claude:search" content="A full multi-page website model for Rosey Creative Studio with separate pages for printing, workshops and calendar, shop, about and booking. Visitors estimate a shirt order with sliders, browse and filter products, pick shirts for a quote, shop what is in stock and book time. Photo-led with a dark workshop hero and rust accents.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="shared/core.css?v=7">
+<link rel="stylesheet" href="shared/core.css?v=8">
 <style>
 :root{--head:"Familjen Grotesk",system-ui,sans-serif;--r:4px;--soft:#efece4}
 body{font:17px/1.55 "Familjen Grotesk",system-ui,sans-serif}
@@ -59,7 +59,7 @@ footer{background:#191514;color:#fff;padding-block:52px}footer .g{display:grid;g
 <div class="view" id="v-book"><section class="w band split"><div><h1>Book a time</h1><p>Come by, call in, or hold a date for your event.</p><p><strong>(608) 588-0606</strong><br>hello@trillium.studio</p><p>133 N Lexington St<br>Spring Green, WI 53588</p></div><div data-booking></div></section></div>
 </main>
 <footer><div class="w"><div class="g"><div><img src="img/logo-white.svg" alt="Rosey Creative Studio" width="752" height="352"></div><div><a href="#printing">Printing</a><a href="#workshops">Workshops and calendar</a><a href="#shirts">Pick your shirts</a><a href="#available">Available now</a><a href="#about">About</a></div><p>133 N Lexington St<br>Spring Green, WI 53588<br>(608) 588-0606</p></div><p class="fine">Preview for review. Prices, shop items and dates marked sample are placeholders. The Tuesday Creative Container and the ten Winter of Workshops Saturdays are real.</p></div></footer>
-<script src="data/events.js?v=4"></script><script src="data/catalog.js?v=3"></script><script src="data/blanks.js?v=1"></script><script src="shared/core.js?v=6"></script><script src="shared/checkout.js?v=2"></script><script src="shared/quote.js?v=1"></script><script src="shared/rose.js?v=6"></script><script type="module" src="shared/hot.js"></script>
+<script src="data/events.js?v=4"></script><script src="data/catalog.js?v=3"></script><script src="data/blanks.js?v=2"></script><script src="data/sanmar.js?v=1"></script><script src="shared/core.js?v=6"></script><script src="shared/checkout.js?v=2"></script><script src="shared/quote.js?v=2"></script><script src="shared/rose.js?v=6"></script><script type="module" src="shared/hot.js"></script>
 <script>
 { const show=()=>{const h=location.hash.slice(1),v=document.getElementById('v-'+h)?h:'home';
   document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id=='v-'+v));
