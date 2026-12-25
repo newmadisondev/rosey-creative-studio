@@ -71,3 +71,14 @@ a{color:inherit}:focus-visible{outline:3px solid #1c5fd1;outline-offset:2px}
 .goods{display:grid;grid-template-columns:repeat(4,1fr);gap:24px 16px}@media(max-width:760px){.goods{grid-template-columns:1fr 1fr}}
 .goods button{width:100%;display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:start}.goods .pic{grid-column:1/-1;background:var(--soft);padding:14px;border-radius:var(--r);margin-bottom:6px}.goods button:hover svg{transform:scale(1.03)}.goods svg{transition:transform .2s;width:100%}.goods em{font-style:normal;font-weight:700}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* checkout */
+.pay h2:focus{outline:none}.payform{display:grid;gap:16px}.payform>label{font-weight:700}
+.payform>label input{display:block;width:100%;margin-top:6px;padding:12px;font-size:16px;font-weight:400;border:1.5px solid #0006;border-radius:var(--r);background:#fff}
+.payform .wide label{flex:1 1 100%}.payform .wide span{width:100%}
+.box .sums{display:grid;grid-template-columns:1fr;gap:6px;padding:12px 0;border-block:1px solid #0002}.box .sums div{display:flex;justify-content:space-between;gap:12px}.box .sums dt{font-size:16px;opacity:1}.box .sums dd{font-weight:400;font-variant-numeric:tabular-nums}.box .sums .all dt,.box .sums .all dd{font-weight:700;font-size:20px}
+.mini li{display:flex;justify-content:space-between;gap:12px;padding:6px 0}.mini small{display:block;font-size:14px;opacity:.75}.mini b{font-weight:400}
+.practice,.desk{background:var(--soft);border-radius:var(--r);padding:14px}.desk{display:grid;gap:8px}.desk h3{font-size:20px}.desk p{overflow-wrap:anywhere}
+.testcard{display:grid;gap:12px;background:var(--deep);color:#fff;border-radius:12px;padding:18px 20px;font-size:14px}.testcard b{font-size:21px;letter-spacing:.06em;white-space:nowrap}
+.back{min-height:44px;text-align:center;text-decoration:underline}.err:not(:empty){color:#a3180d;font-weight:700}
+.btn:disabled,.qty button:disabled{opacity:.4;cursor:default}
