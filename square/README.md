@@ -1,6 +1,6 @@
 # Connecting the store to Square
 
-The website shows the shop and the bag. Square takes the card, sends the receipt and deposits the money.
+The website shows the shop and the basket. Square takes the card, sends the receipt and deposits the money.
 `worker.js` is the small piece in between. It keeps the Square key off the public website.
 
 Status: checked against a stand-in for Square, not yet against a real Square account. Do the sandbox run below first.
@@ -9,7 +9,7 @@ Status: checked against a stand-in for Square, not yet against a real Square acc
 2. **Items in Square**, each with a price and a SKU that matches the website:
    - Goods: `p|` + id, plus `|` + size if it has sizes. Example: `p|tote`, `p|rose-tee|M`. Ids are in `data/catalog.js`.
    - Class seats: `e|` + id + `|` + date. Example: `e|sp-jan|2027-01-14`. Ids are in `data/events.js`.
-   - Turn on stock tracking for each class and set the count to the number of seats.
+   - Turn on stock tracking. For a class, set the count to the number of seats. For goods, set how many are in the shop.
 3. **Sales tax** in Square, applied to the items it covers. Ask the studio's accountant which classes and shipping charges are taxable.
 4. **Square developer key**: at developer.squareup.com, make an application and copy its sandbox token and location id.
 5. **Cloudflare Worker**: create one, paste in `worker.js`, and set:

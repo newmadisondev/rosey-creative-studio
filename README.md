@@ -11,7 +11,8 @@ Three models of the new site, sharing one calendar, one catalog and one set of c
 ## Changing things
 
 - **Calendar:** `data/events.js`, one line per event. Weekly events need one line in total.
-- **Prices, products, booking times:** `data/catalog.js`.
+- **Prices, products in stock, booking times:** `data/catalog.js`.
+- **Shirts to pick for a quote:** `data/blanks.js`. A starter list of real S&S Activewear and SanMar styles.
 - **Checkout:** `shared/checkout.js`. Shipping, tax and the Square address are at the top of `data/catalog.js`.
 - **Look:** each model's own `<style>` block. Shared structure is in `shared/core.css`.
 
@@ -20,6 +21,8 @@ There is no build step. Open a file through any web server, for example `npx ser
 ## Still to connect
 
 - Checkout runs in practice mode and takes no money. `square/README.md` has the steps to connect it to Square.
+- Shirt quotes run in practice mode. Put a form address in `endpoint` at the top of `data/blanks.js` to have them emailed to the studio.
+- The shirt list is typed in, not a live feed. Live catalogs, photos and stock need the studio's S&S API key and SanMar web services login.
 - Booking requests and RSVPs do not send anything yet.
 - Prices, products and events marked `sample: true` are placeholders. The Tuesday Creative Container and the ten Winter of Workshops Saturdays are real; the workshops still need times, prices and registration.
 - `img/logo*.svg` were traced from a small copy of the logo. Replace them with the original artwork.
