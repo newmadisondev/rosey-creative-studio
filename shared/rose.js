@@ -57,11 +57,13 @@ function grow(host){
     if(!rest&&cyc>LOOP-1.5)open=1-.55*Math.sin((cyc-LOOP+1.5)/1.5*Math.PI/2);
     else if(!rest&&t>=LOOP)open=.45+.55*clamp(cyc/1.5);
     const fat=(1+.7*clamp((420-host.clientWidth)/300))*(.35+.65*clamp(open*1.6)), m=rest?0:1, sway=m*(.075*Math.sin(t*1.25)+.03*Math.sin(t*2.9)), boil=rest?0:frame%4;
-    const shaky=(p,id)=>rest?p:p.map((q,i)=>[q[0]+3.2*wobble(q[0],q[1],boil),q[1]+3.2*wobble(q[1],q[0],boil+7),q[2]]);
+    // The ragged petals at the bottom move as one piece with the bloom: 1 is lively, 0 is steady.
+    const lively=y=>{const u=clamp((1200-y)/260);return u*u*(3-2*u)};
+    const shaky=(p,amp)=>rest?p:p.map(q=>{const j=amp||1+2.2*lively(q[1]);return[q[0]+j*wobble(q[0],q[1],boil),q[1]+j*wobble(q[1],q[0],boil+7),q[2]]});
     // Bends any point of the flower: petals unwind from the middle out, then ripple.
     const bend=q=>{
-      const x=q[0]-CX,y=q[1]-CY,r=Math.hypot(x,y),a=Math.atan2(y,x),o=spring(clamp(open*1.25-.22*r/600));
-      const f=.3+.7*o, tw=(1-o)*1.5+m*.16*Math.sin(t*1.7-r/170), z=r*f*(1+m*(.04*Math.sin(t*2.1-r/150)+.035*r/500*Math.sin(3*a+t*1.6)));
+      const x=q[0]-CX,y=q[1]-CY,r=Math.hypot(x,y),a=Math.atan2(y,x),v=lively(q[1]),o=spring(clamp(open*1.25-.22*(r*v+300*(1-v))/600));
+      const f=.3+.7*o, tw=(1-o)*1.5+m*v*.16*Math.sin(t*1.7-r/170), z=r*f*(1+m*v*(.04*Math.sin(t*2.1-r/150)+.035*r/500*Math.sin(3*a+t*1.6)));
       return[CX+z*Math.cos(a-tw),CY+z*Math.sin(a-tw)+(1-o)*150,q[2]]};
     const trace=p=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]))};
     const brush=(p,w)=>{ // a line whose width follows w, like pressing a brush
@@ -74,8 +76,9 @@ function grow(host){
     g.setTransform(k,0,0,k,s/2-875*k,s/2-1085*k);
     g.translate(760,1300);g.rotate(sway);g.translate(-760,-1300);g.lineJoin='miter';g.miterLimit=3;
     leaves.forEach((l,i)=>{
-      const o=spring(clamp(open*1.6-.5)),a=(1-o)*[.9,-.7,-1][i]+m*(.13*Math.sin(t*2.2+i*2)+.05*Math.sin(t*4.7+i)),c=Math.cos(a),n=Math.sin(a),f=.15+.85*o;
-      const p=curve(shaky(l.p).map(q=>{const x=(q[0]-l.at[0])*f,y=(q[1]-l.at[1])*f;return[l.at[0]+(1-o)*.7*(760-l.at[0])+x*c-y*n,l.at[1]+(1-o)*.8*(1130-l.at[1])+x*n+y*c,q[2]]}),true);
+      const o=t>LOOP-2?1:spring(clamp(open*1.6-.5)), // leaves unfold once, then stay out
+        a=(1-o)*[.9,-.7,-1][i]+m*.03*Math.sin(t*1.25+i*.8),c=Math.cos(a),n=Math.sin(a),f=.15+.85*o;
+      const p=curve(shaky(l.p,1).map(q=>{const x=(q[0]-l.at[0])*f,y=(q[1]-l.at[1])*f;return[l.at[0]+(1-o)*.7*(760-l.at[0])+x*c-y*n,l.at[1]+(1-o)*.8*(1130-l.at[1])+x*n+y*c,q[2]]}),true);
       trace(p);g.closePath();g.fillStyle=l.ink;g.fill();g.strokeStyle=WHITE;g.lineWidth=13*fat;g.stroke();
     });
     trace(curve(shaky(flower).map(bend),true));g.closePath();g.fillStyle=RED;g.fill();
