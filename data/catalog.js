@@ -1,5 +1,8 @@
 /* PRICES, PRODUCTS AND BOOKING TIMES. Every number here is a sample until Maryrose sets it. */
 window.ROSEY = {
+  /* CHECKOUT. With endpoint empty, the bag runs a practice checkout that takes no money.
+     To take real payments, follow square/README.md and paste the address it gives you here. */
+  checkout:{ endpoint:'', shipping:6, tax:.055, fee:[.033,.30] },
   phone:'(608) 588-0606', email:'hello@trillium.studio', address:'133 N Lexington St, Spring Green, WI 53588',
   services:[
     { id:'print', name:'Screen printing', from:'$14', unit:'a shirt, 24 or more', text:'Shirts, hoodies and totes, printed by hand on a manual press in the shop.' },

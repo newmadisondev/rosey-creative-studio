@@ -95,26 +95,32 @@ const openEvent=(id,on)=>{
   const d=day(on), stamp=t=>on.replace(/-/g,'')+'T'+t.replace(':','')+'00';
   const g='https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:e.name+' at Rosey Creative Studio',dates:e.start?stamp(e.start)+'/'+stamp(e.end):on.replace(/-/g,'')+'/'+key(add(d,1)).replace(/-/g,''),ctz:'America/Chicago',location:R.address,details:e.blurb});
   box.innerHTML=`<div class="in ${e.kind}">${X}<p class="when">${fmt(d,{weekday:'long',month:'long',day:'numeric'})}</p><h2>${e.name}</h2>
-    ${e.kind=='closed'?'':`<dl><div><dt>Time</dt><dd>${range(e)}</dd></div><div><dt>Cost</dt><dd>${priceOf(e)}</dd></div>${e.spots?`<div><dt>Group size</dt><dd>Up to ${e.spots}</dd></div>`:''}<div><dt>Where</dt><dd>133 N Lexington St</dd></div></dl>`}
+    ${e.kind=='closed'?'':`<dl><div><dt>Time</dt><dd>${range(e)}</dd></div><div><dt>Cost</dt><dd>${priceOf(e)}</dd></div>${e.spots?`<div><dt>Seats</dt><dd>${left(`e|${id}|${on}`)} of ${e.spots} left</dd></div>`:''}<div><dt>Where</dt><dd>133 N Lexington St</dd></div></dl>`}
     <p>${e.blurb}</p>
-    ${e.kind=='closed'?'':`<div class="acts">${e.price&&!e.donation?`<button type="button" class="btn" data-seat="${e.id}|${on}">Save my spot, ${cash(e.price)}</button>`:e.donation?`<button type="button" class="btn" data-rsvp>Let us know you’re coming</button>`:''}<a class="btn ghost" href="${g}" target="_blank" rel="noopener">Add to Google Calendar</a></div>`}
+    ${e.kind=='closed'?'':`<div class="acts">${e.price&&!e.donation&&!left(`e|${id}|${on}`)?'<p><strong>Sold out.</strong> Call the studio to join the waiting list.</p>':e.price&&!e.donation?`<button type="button" class="btn" data-seat="${e.id}|${on}">Save my spot, ${cash(e.price)}</button>`:e.donation?`<button type="button" class="btn" data-rsvp>Let us know you’re coming</button>`:''}<a class="btn ghost" href="${g}" target="_blank" rel="noopener">Add to Google Calendar</a></div>`}
     ${e.from?'<p class="fine">Every Tuesday.</p>':e.sample?'<p class="fine">Sample date for this preview.</p>':''}</div>`;
   box.showModal();
 };
 
 /* ---------- cart ---------- */
 const store='rosey-cart'; let cart=[];
+/* Seats left by "e|id|date". The practice checkout counts its own sales; live numbers come from Square. */
+const stock={};
+const left=k=>{const[t,a,b]=k.split('|');if(k in stock)return stock[k];if(t!='e')return 10;
+  const e=all.find(v=>v.id==a&&v.on==b);return e?.spots==null?10:Math.max(0,e.spots-(window.ROSEY_CART.sold[k]||0))};
 try{cart=JSON.parse(localStorage.getItem(store))||[]}catch{}
 const item=k=>{const[t,a,b]=k.split('|');
   if(t=='e'){const e=all.find(v=>v.id==a&&v.on==b);return e&&{name:e.name,sub:fmt(day(b),{month:'long',day:'numeric'})+', '+long(e.start),price:e.price}}
   const p=R.products.find(v=>v.id==a);return p&&{name:p.name,sub:b?'Size '+b:'',price:p.price,p}};
 cart=Array.isArray(cart)?cart.filter(c=>c&&item(String(c.k))&&c.n>0):[];
+window.ROSEY_CART={cart,item,cash,left,stock,sold:{},X,drawer,all};
 const save=()=>{try{localStorage.setItem(store,JSON.stringify(cart))}catch{} const n=cart.reduce((s,c)=>s+c.n,0);$$('[data-cart]').forEach(b=>{b.querySelector('i').textContent=n;b.setAttribute('aria-label',`Bag, ${n} item${n==1?'':'s'}`)})};
-const put=k=>{const c=cart.find(c=>c.k==k);c?c.n++:cart.push({k,n:1});save();say(item(k).name+' added to your bag')};
+const put=k=>{const c=cart.find(c=>c.k==k);if((c?.n||0)>=left(k))return say(left(k)?`That’s all ${left(k)} we have, and they’re in your bag`:'Sold out');c?c.n++:cart.push({k,n:1});save();say(item(k).name+' added to your bag')};
 const drawCart=()=>{
   const sum=cart.reduce((s,c)=>s+c.n*item(c.k).price,0);
-  drawer.innerHTML=`<div class="in">${X}<h2>Your bag</h2>${cart.length?`<ul class="lines">${cart.map((c,i)=>{const t=item(c.k);return`<li><span class="pic">${t.p?art(t.p):`<svg viewBox="-104 -104 208 208" aria-hidden="true">${rose('#a9501c','#fff')}</svg>`}</span><span><strong>${t.name}</strong>${t.sub}<span class="qty"><button type="button" data-q="${i}|-1" aria-label="One fewer ${t.name}">−</button><b>${c.n}</b><button type="button" data-q="${i}|1" aria-label="One more ${t.name}">+</button></span></span><em>${cash(c.n*t.price)}</em></li>`}).join('')}</ul><p class="sum"><span>Subtotal</span><b>${cash(sum)}</b></p><button type="button" class="btn" data-checkout>Check out</button><p class="fine" id="paynote" role="status"></p>`:'<p>Nothing in here yet. Shirts, goods and workshop seats all land in the same bag.</p>'}</div>`;
+  drawer.innerHTML=`<div class="in">${X}<h2>Your bag</h2>${cart.length?`<ul class="lines">${cart.map((c,i)=>{const t=item(c.k);return`<li><span class="pic">${t.p?art(t.p):`<svg viewBox="-104 -104 208 208" aria-hidden="true">${rose('#a9501c','#fff')}</svg>`}</span><span><strong>${t.name}</strong>${t.sub}<span class="qty"><button type="button" data-q="${i}|-1" aria-label="One fewer ${t.name}">−</button><b>${c.n}</b><button type="button" data-q="${i}|1" aria-label="One more ${t.name}"${c.n>=left(c.k)?' disabled':''}>+</button></span></span><em>${cash(c.n*t.price)}</em></li>`}).join('')}</ul><p class="sum"><span>Subtotal</span><b>${cash(sum)}</b></p><button type="button" class="btn" data-checkout>Check out</button>`:'<p>Nothing in here yet. Shirts, goods and workshop seats all land in the same bag.</p>'}</div>`;
 };
+Object.assign(window.ROSEY_CART,{save,drawCart});
 const openProduct=id=>{const p=R.products.find(v=>v.id==id);
   box.innerHTML=`<div class="in prod">${X}<div class="pic">${art(p)}</div><h2>${p.name}</h2><p class="price">${cash(p.price)}</p>${p.sizes?`<fieldset class="pick"><legend>Size</legend>${p.sizes.map((s,i)=>`<label><input type="radio" name="size" id="size-${i}" value="${s}"${i==1?' checked':''}><span>${s}</span></label>`).join('')}</fieldset>`:''}<div class="acts"><button type="button" class="btn" data-put="${p.id}">Add to bag</button></div><p class="fine">Sample product for this preview.</p></div>`;
   box.showModal()};
@@ -153,7 +159,6 @@ document.addEventListener('click',e=>{
   else if(d.put){const s=$('[name=size]:checked',box);put('p|'+d.put+(s?'|'+s.value:''));box.close()}
   else if('cart' in d){drawCart();drawer.showModal()}
   else if(d.q){const[i,n]=d.q.split('|').map(Number);cart[i].n+=n;if(cart[i].n<1)cart.splice(i,1);save();drawCart();$('.x',drawer).focus()}
-  else if('checkout' in d)$('#paynote').textContent='Checkout is not connected in this preview. No payment is taken.';
 });
 $$('[data-rose]').forEach(e=>e.innerHTML=`<svg viewBox="-104 -104 208 208" aria-hidden="true">${rose(e.dataset.rose,e.dataset.paper||'#fff')}</svg>`);
 $$('[data-services]').forEach(e=>e.innerHTML=R.services.map(s=>`<li><h3>${s.name}</h3><p>${s.text}</p><p class="from">From <b>${s.from}</b> ${s.unit}</p></li>`).join(''));

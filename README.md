@@ -12,13 +12,15 @@ Three models of the new site, sharing one calendar, one catalog and one set of c
 
 - **Calendar:** `data/events.js`, one line per event. Weekly events need one line in total.
 - **Prices, products, booking times:** `data/catalog.js`.
+- **Checkout:** `shared/checkout.js`. Shipping, tax and the Square address are at the top of `data/catalog.js`.
 - **Look:** each model's own `<style>` block. Shared structure is in `shared/core.css`.
 
 There is no build step. Open a file through any web server, for example `npx serve`.
 
 ## Still to connect
 
-- Checkout, booking requests and RSVPs do not send anything yet.
+- Checkout runs in practice mode and takes no money. `square/README.md` has the steps to connect it to Square.
+- Booking requests and RSVPs do not send anything yet.
 - Prices, products and events marked `sample: true` are placeholders. The Tuesday Creative Container and the ten Winter of Workshops Saturdays are real; the workshops still need times, prices and registration.
 - `img/logo*.svg` were traced from a small copy of the logo. Replace them with the original artwork.
 - Photos were captured from the current site at reduced size. Replace them with the originals.
