@@ -104,3 +104,5 @@ a{color:inherit}:focus-visible{outline:3px solid #1c5fd1;outline-offset:2px}
 .swatches>div{display:flex;flex-wrap:wrap;gap:8px;width:100%;max-height:236px;overflow:auto;padding:7px}
 .seek{display:block;font-weight:700;margin-bottom:14px}.seek input{display:block;width:min(420px,100%);margin-top:6px;padding:12px;font-size:16px;border:1.5px solid #0006;border-radius:var(--r);background:#fff;color:var(--ink)}
 .count:empty{display:none}.count{margin-bottom:10px;font-weight:600}
+/* hat photos sit at the top of a tall frame: show the top square */
+.pic.top img{object-fit:cover;object-position:top}.prod .pic.top img{height:auto;width:min(340px,100%);aspect-ratio:1;display:block;margin:auto}
