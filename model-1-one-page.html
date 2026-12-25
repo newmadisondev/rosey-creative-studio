@@ -2,9 +2,9 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Rosey one-page model</title>
-<meta name="claude:search" content="A one-page website model for Rosey Creative Studio, a screen printing and workshop studio. Visitors see services with prices, a month calendar with clickable events, live printing prices, a small shop with a bag and a booking form. White page with big rust blocks and rounded lettering.">
+<meta name="claude:search" content="A one-page website model for Rosey Creative Studio, a screen printing and workshop studio. Visitors see services with prices, a month calendar with clickable events, live printing prices, a small shop with a basket and a booking form. White page with big rust blocks and rounded lettering.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700&display=swap">
-<link rel="stylesheet" href="shared/core.css?v=6">
+<link rel="stylesheet" href="shared/core.css?v=7">
 <style>
 :root{--head:Fredoka,"Trebuchet MS",sans-serif;--r:9px}
 body{font:17px/1.55 "Nunito Sans",system-ui,sans-serif}
@@ -35,18 +35,19 @@ footer{background:var(--ink);color:#fff}footer .g{display:flex;flex-wrap:wrap;ga
 </style></head><body>
 <a class="skip" href="#calendar">Skip to the calendar</a>
 <header><img src="img/logo-short.svg" alt="Rosey Creative Studio" width="752" height="352">
-<nav aria-label="Main"><a href="#book">Get a quote</a><a href="#work">What we do</a><a href="#calendar">Calendar</a><a href="#live">Live printing</a><a href="#shop">Shop</a><a href="#about">About</a><button type="button" data-cart>Bag <i>0</i></button></nav></header>
+<nav aria-label="Main"><a href="#shirts">Pick your shirts</a><a href="#work">What we do</a><a href="#calendar">Calendar</a><a href="#live">Live printing</a><a href="#shop">Available now</a><a href="#about">About</a><a href="#book">Book a time</a><button type="button" data-cart>Basket <i>0</i></button></nav></header>
 <p class="strip">Custom shirts · Embroidery · Workshops · Live printing</p>
 <main>
-<section class="band hi"><div><h1>Hi! We’re Rosey.</h1><p>A small but mighty print shop and creative studio in Spring Green, Wisconsin. We burn the screens and print by hand on a manual press, and we open the doors for workshops and Tuesday night making.</p><a class="btn" href="#book">Start a shirt order</a><a class="btn ghost" href="#calendar">Find a workshop</a></div>
+<section class="band hi"><div><h1>Hi! We’re Rosey.</h1><p>A small but mighty print shop and creative studio in Spring Green, Wisconsin. We burn the screens and print by hand on a manual press, and we open the doors for workshops and Tuesday night making.</p><a class="btn" href="#shirts">Start a shirt order</a><a class="btn ghost" href="#calendar">Find a workshop</a></div>
 <div class="shot"><img src="img/press.jpg" alt="The manual screen printing press in the shop, screens lifted" width="1122" height="749"><button class="rosey-rose" type="button" aria-label="Pause the rose animation"></button></div></section>
 <section class="band" id="work" style="padding-top:0"><h2>What we do</h2><ul data-services></ul></section>
+<section class="band" id="shirts"><h2>Pick your shirts</h2><p style="margin:8px 0 22px;max-width:60ch">Fill your basket with the styles and colors you like, then submit it for a quote. Mix as many as you want.</p><div data-blanks="8"></div></section>
 <section class="band" id="calendar"><h2>What’s happening at the studio</h2><p class="lead">Click anything on the calendar for the details and to save a spot.</p><div data-calendar></div></section>
 <section class="band" id="live"><div class="top"><h2>We bring the press to your party</h2><p>Weddings, school nights, festivals. Your guests pick a design and watch their shirt get printed.</p></div><ul data-live></ul><p>Shirts and totes are extra. You choose them ahead of time.</p></section>
-<section class="band" id="shop"><div class="row"><h2>From the shop</h2><p>Printed here, a few at a time.</p></div><div data-shop="8"></div></section>
+<section class="band" id="shop"><div class="row"><h2>Available now</h2><p>In the shop today. Pick it up in Spring Green or have it shipped.</p></div><div data-shop="8"></div></section>
 <section class="band" id="about"><div class="g"><img src="img/maryrose.jpg" alt="Maryrose, founder and designer" width="749" height="1122"><div><h2>Maryrose runs the place</h2><p>It started with a love of thrifted vintage T-shirts and road trips to State Street in Madison to find a good graphic tee. Seventeen years in, she still designs most of the work and prints it by hand.</p><p>The studio was called Trillium. Now it’s Rosey, with the same hands and more room for making things together.</p><blockquote>“Mary is so creative and somehow is able to read your mind and make a shirt the way you imagined it.”<cite>Nicole K., customer</cite></blockquote></div></div></section>
 <section class="band" id="book"><div class="g"><div class="info"><h2>Tell us what you need</h2><p>Pick a time to talk, or just call.</p><p><strong>(608) 588-0606</strong><br>hello@trillium.studio</p><p>133 N Lexington St<br>Spring Green, WI 53588</p><img src="img/films.jpg" alt="Film positives for a local theater shirt" width="1122" height="749" style="border-radius:9px;margin-top:24px" loading="lazy"></div><div data-booking></div></div></section>
 </main>
 <footer class="band"><div class="g"><img src="img/logo-white.svg" alt="Rosey Creative Studio" width="752" height="352"><p>133 N Lexington St, Spring Green, Wisconsin<br>(608) 588-0606</p></div><p class="fine">Preview for review. Prices, shop items and dates marked sample are placeholders. The Tuesday Creative Container and the ten Winter of Workshops Saturdays are real.</p></footer>
-<script src="data/events.js?v=4"></script><script src="data/catalog.js?v=2"></script><script src="shared/core.js?v=5"></script><script src="shared/checkout.js?v=1"></script><script src="shared/rose.js?v=5"></script><script type="module" src="shared/hot.js"></script>
+<script src="data/events.js?v=4"></script><script src="data/catalog.js?v=3"></script><script src="data/blanks.js?v=1"></script><script src="shared/core.js?v=6"></script><script src="shared/checkout.js?v=2"></script><script src="shared/quote.js?v=1"></script><script src="shared/rose.js?v=5"></script><script type="module" src="shared/hot.js"></script>
 </body></html>

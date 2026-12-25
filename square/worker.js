@@ -1,4 +1,4 @@
-/* Opens a Square payment page for the bag on the website. Runs as a Cloudflare Worker.
+/* Opens a Square payment page for the basket on the website. Runs as a Cloudflare Worker.
    Prices, tax and stock come from Square, never from the visitor's browser.
    Items are matched by SKU: p|tote, p|rose-tee|M, e|sp-jan|2027-01-14.
    Secrets and settings are listed in README.md. */
@@ -26,8 +26,8 @@ const counts=async(env,ids)=>{
   return found;
 };
 
-const seatsLeft=async env=>{
-  const vars=await pages(env,'/v2/catalog/search',{object_types:['ITEM_VARIATION'],query:{prefix_query:{attribute_name:'sku',attribute_prefix:'e|'}}},'objects');
+const stockLeft=async env=>{
+  const found=await Promise.all(['e|','p|'].map(x=>pages(env,'/v2/catalog/search',{object_types:['ITEM_VARIATION'],query:{prefix_query:{attribute_name:'sku',attribute_prefix:x}}},'objects'))), vars=found.flat();
   const n=await counts(env,vars.map(v=>v.id)), left={};
   for(const v of vars)if(v.id in n)left[v.item_variation_data.sku]=Math.max(0,n[v.id]);
   return{left};
@@ -35,7 +35,7 @@ const seatsLeft=async env=>{
 
 const checkout=async(env,b)=>{
   const ok=Array.isArray(b?.lines)&&b.lines.length>0&&b.lines.length<=30&&b.lines.every(l=>typeof l?.sku==='string'&&/^[ep]\|[\w|-]{1,80}$/.test(l.sku)&&Number.isInteger(l.n)&&l.n>0&&l.n<=20);
-  if(!ok||new Set(b.lines.map(l=>l.sku)).size!==b.lines.length)throw new Problem(400,'Something in the bag did not look right.');
+  if(!ok||new Set(b.lines.map(l=>l.sku)).size!==b.lines.length)throw new Problem(400,'Something in the basket did not look right.');
   const vars=await pages(env,'/v2/catalog/search',{object_types:['ITEM_VARIATION'],query:{set_query:{attribute_name:'sku',attribute_values:b.lines.map(l=>l.sku)}}},'objects');
   const by=Object.fromEntries(vars.map(v=>[v.item_variation_data.sku,v]));
   const n=await counts(env,vars.map(v=>v.id));
@@ -62,7 +62,7 @@ export default { async fetch(req,env){
   const head={'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Headers':'Content-Type','Access-Control-Allow-Methods':'GET, POST','Cache-Control':'no-store',Vary:'Origin'};
   if(req.method==='OPTIONS')return new Response(null,{status:204,headers:head});
   try{
-    if(req.method==='GET')return Response.json(await seatsLeft(env),{headers:head});
+    if(req.method==='GET')return Response.json(await stockLeft(env),{headers:head});
     if(req.method!=='POST')throw new Problem(405,'Not allowed.');
     if(req.headers.get('Origin')!==origin)throw new Problem(403,'Not allowed.');
     return Response.json(await checkout(env,await req.json().catch(()=>null)),{headers:head});

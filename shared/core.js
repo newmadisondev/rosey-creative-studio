@@ -36,6 +36,9 @@ const shapes={
   kit:c=>`<rect x="34" y="56" width="132" height="98" rx="8" fill="${c}"/><rect x="34" y="56" width="132" height="14" rx="7" fill="#0003"/><g transform="translate(150 44)"><rect x="-12" y="-14" width="24" height="7" rx="2" fill="#c99a5b"/><rect x="-9" y="-7" width="18" height="24" fill="#a9501c"/><path d="M-9 -2H9M-9 4H9M-9 10H9" stroke="#fff5"/><rect x="-12" y="17" width="24" height="7" rx="2" fill="#c99a5b"/></g>`,
   card:c=>`<rect x="22" y="52" width="156" height="98" rx="9" fill="${c}"/><rect x="22" y="132" width="156" height="8" fill="#b7a967"/>`
 };
+shapes.hoodie=c=>`<path d="M66 40Q64 12 100 10T134 40L126 58Q100 74 74 58Z" fill="${c}"/><path d="M78 42Q80 22 100 21T122 42Q112 58 100 58T78 42Z" fill="#0004"/>`+shapes.crew(c).replace(/<path d="M74 28Q100 46[^>]*>/,'')+`<path d="M70 34Q100 74 130 34L126 28Q118 56 100 57T74 28Z" fill="${c}"/><path d="M70 34Q100 74 130 34" fill="none" stroke="#0003" stroke-width="2"/><path d="M76 128H124L134 158H66Z" fill="#0002"/><path d="M92 58V84M108 58V84" stroke="#fff9" stroke-width="2.5" stroke-linecap="round"/>`;
+shapes.polo=c=>shapes.tee(c)+`<path d="M94 46H106V88H94Z" fill="#0002"/><path d="M76 26L70 32L84 58L100 46L116 58L130 32L124 26Q100 44 76 26Z" fill="${c}"/><path d="M76 26L70 32L84 58L100 46L116 58L130 32L124 26Q100 44 76 26Z" fill="#fff2" stroke="#0003" stroke-width="1.5"/><path d="M100 60v.1M100 74v.1" stroke="#fffb" stroke-width="4" stroke-linecap="round"/>`;
+shapes.cap=(c,b)=>`<path d="M96 46Q168 44 170 126H96Z" fill="${b}"/><path d="M112 60V126M128 60V126M144 72V126M158 90V126M98 74H156M98 92H164M98 110H169" stroke="#8886" stroke-width="1.5"/><path d="M106 46Q44 46 42 122Q78 132 116 126Q126 82 106 46Z" fill="${c}"/><path d="M106 46Q126 82 116 126" fill="none" stroke="#0003" stroke-width="1.5"/><path d="M42 120Q14 128 12 146Q58 156 116 138V126Q78 132 42 120Z" fill="${c}"/><path d="M42 120Q14 128 12 146Q58 156 116 138V126Q78 132 42 120Z" fill="#0002"/><circle cx="106" cy="45" r="5" fill="${c}"/>`;
 const art=p=>`<svg viewBox="0 0 200 200" role="img" aria-label="${p.name}, drawn sample">${shapes[p.shape](p.cloth,p.ink)}${prints[p.art](p.ink,p.cloth)}</svg>`;
 
 /* ---------- events ---------- */
@@ -106,27 +109,30 @@ const openEvent=(id,on)=>{
 const store='rosey-cart'; let cart=[];
 /* Seats left by "e|id|date". The practice checkout counts its own sales; live numbers come from Square. */
 const stock={};
-const left=k=>{const[t,a,b]=k.split('|');if(k in stock)return stock[k];if(t!='e')return 10;
+const left=k=>{const[t,a,b]=k.split('|');if(k in stock)return stock[k];
+  if(t!='e'){const s=R.products.find(v=>v.id==a)?.stock,n=s&&b?s[b]??0:s;return n==null?10:Math.max(0,n-(window.ROSEY_CART.sold[k]||0))}
   const e=all.find(v=>v.id==a&&v.on==b);return e?.spots==null?10:Math.max(0,e.spots-(window.ROSEY_CART.sold[k]||0))};
 try{cart=JSON.parse(localStorage.getItem(store))||[]}catch{}
 const item=k=>{const[t,a,b]=k.split('|');
   if(t=='e'){const e=all.find(v=>v.id==a&&v.on==b);return e&&{name:e.name,sub:fmt(day(b),{month:'long',day:'numeric'})+', '+long(e.start),price:e.price}}
   const p=R.products.find(v=>v.id==a);return p&&{name:p.name,sub:b?'Size '+b:'',price:p.price,p}};
 cart=Array.isArray(cart)?cart.filter(c=>c&&item(String(c.k))&&c.n>0):[];
-window.ROSEY_CART={cart,item,cash,left,stock,sold:{},X,drawer,all};
-const save=()=>{try{localStorage.setItem(store,JSON.stringify(cart))}catch{} const n=cart.reduce((s,c)=>s+c.n,0);$$('[data-cart]').forEach(b=>{b.querySelector('i').textContent=n;b.setAttribute('aria-label',`Bag, ${n} item${n==1?'':'s'}`)})};
-const put=k=>{const c=cart.find(c=>c.k==k);if((c?.n||0)>=left(k))return say(left(k)?`That’s all ${left(k)} we have, and they’re in your bag`:'Sold out');c?c.n++:cart.push({k,n:1});save();say(item(k).name+' added to your bag')};
+window.ROSEY_CART={cart,item,cash,left,stock,sold:{},X,drawer,box,shapes,say,all};
+const save=()=>{try{localStorage.setItem(store,JSON.stringify(cart))}catch{} const n=cart.reduce((s,c)=>s+c.n,0)+(window.ROSEY_QUOTE?.size()||0);$$('[data-cart]').forEach(b=>{b.querySelector('i').textContent=n;b.setAttribute('aria-label',`Basket, ${n} item${n==1?'':'s'}`)})};
+const put=k=>{const c=cart.find(c=>c.k==k);if((c?.n||0)>=left(k))return say(left(k)?`That’s all ${left(k)} we have, and they’re in your basket`:'Sold out');c?c.n++:cart.push({k,n:1});save();say(item(k).name+' added to your basket')};
 const drawCart=()=>{
   const sum=cart.reduce((s,c)=>s+c.n*item(c.k).price,0);
-  drawer.innerHTML=`<div class="in">${X}<h2>Your bag</h2>${cart.length?`<ul class="lines">${cart.map((c,i)=>{const t=item(c.k);return`<li><span class="pic">${t.p?art(t.p):`<svg viewBox="-104 -104 208 208" aria-hidden="true">${rose('#a9501c','#fff')}</svg>`}</span><span><strong>${t.name}</strong>${t.sub}<span class="qty"><button type="button" data-q="${i}|-1" aria-label="One fewer ${t.name}">−</button><b>${c.n}</b><button type="button" data-q="${i}|1" aria-label="One more ${t.name}"${c.n>=left(c.k)?' disabled':''}>+</button></span></span><em>${cash(c.n*t.price)}</em></li>`}).join('')}</ul><p class="sum"><span>Subtotal</span><b>${cash(sum)}</b></p><button type="button" class="btn" data-checkout>Check out</button>`:'<p>Nothing in here yet. Shirts, goods and workshop seats all land in the same bag.</p>'}</div>`;
+  drawer.innerHTML=`<div class="in">${X}<h2>Your basket</h2>${cart.length?`<section class="half"><h3>Ready to buy</h3><ul class="lines">${cart.map((c,i)=>{const t=item(c.k);return`<li><span class="pic">${t.p?art(t.p):`<svg viewBox="-104 -104 208 208" aria-hidden="true">${rose('#a9501c','#fff')}</svg>`}</span><span><strong>${t.name}</strong>${t.sub}<span class="qty"><button type="button" data-q="${i}|-1" aria-label="One fewer ${t.name}">−</button><b>${c.n}</b><button type="button" data-q="${i}|1" aria-label="One more ${t.name}"${c.n>=left(c.k)?' disabled':''}>+</button></span></span><em>${cash(c.n*t.price)}</em></li>`}).join('')}</ul><p class="sum"><span>Subtotal</span><b>${cash(sum)}</b></p><button type="button" class="btn" data-checkout>Check out</button></section>`:''}${window.ROSEY_QUOTE?.html()||''}${cart.length||window.ROSEY_QUOTE?.size()?'':'<p>Nothing in here yet. Pick shirts for a quote, or shop what’s available now.</p>'}</div>`;
 };
 Object.assign(window.ROSEY_CART,{save,drawCart});
-const openProduct=id=>{const p=R.products.find(v=>v.id==id);
-  box.innerHTML=`<div class="in prod">${X}<div class="pic">${art(p)}</div><h2>${p.name}</h2><p class="price">${cash(p.price)}</p>${p.sizes?`<fieldset class="pick"><legend>Size</legend>${p.sizes.map((s,i)=>`<label><input type="radio" name="size" id="size-${i}" value="${s}"${i==1?' checked':''}><span>${s}</span></label>`).join('')}</fieldset>`:''}<div class="acts"><button type="button" class="btn" data-put="${p.id}">Add to bag</button></div><p class="fine">Sample product for this preview.</p></div>`;
+const openProduct=id=>{const p=R.products.find(v=>v.id==id), key=s=>'p|'+id+(s?'|'+s:''), first=p.sizes?.find(s=>left(key(s))), any=p.sizes?first:left(key());
+  box.innerHTML=`<div class="in prod">${X}<div class="pic">${art(p)}</div><h2>${p.name}</h2><p class="price">${cash(p.price)}</p>${p.sizes?`<fieldset class="pick"><legend>Size</legend>${p.sizes.map((s,i)=>`<label><input type="radio" name="size" id="size-${i}" value="${s}"${s==first?' checked':''}${left(key(s))?'':' disabled'}><span>${s}</span></label>`).join('')}</fieldset>`:''}<div class="acts">${any?`<button type="button" class="btn" data-put="${p.id}">Add to basket</button>`:'<p><strong>Sold out for now.</strong></p>'}</div><p>Pick it up at the studio or have it shipped.</p><p class="fine">Sample product for this preview.</p></div>`;
   box.showModal()};
+const inStock=p=>{if(p.stock==null)return'Always available';if(!p.sizes){const n=left('p|'+p.id);return n?n<4?`Only ${n} left`:'In stock':'Sold out'}
+  const l=p.sizes.filter(s=>left(`p|${p.id}|${s}`));return l.length?'In stock: '+l.join(', '):'Sold out'};
 const shop=el=>{const n=+el.dataset.shop||99, types=['All',...new Set(R.products.map(p=>p.type))]; let f='All';
-  const draw=()=>{el.innerHTML=(el.dataset.filter!=null?`<div class="tabs" role="group" aria-label="Filter products">${types.map(t=>`<button type="button" data-f="${t}" aria-pressed="${t==f}">${t}</button>`).join('')}</div>`:'')+`<ul class="goods">${R.products.filter(p=>f=='All'||p.type==f).slice(0,n).map(p=>`<li><button type="button" data-prod="${p.id}"><span class="pic">${art(p)}</span><strong>${p.name}</strong><em>${cash(p.price)}</em></button></li>`).join('')}</ul>`};
-  el.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){f=b.dataset.f;draw();$(`[data-f="${f}"]`,el).focus()}});draw()};
+  const draw=()=>{el.innerHTML=(el.dataset.filter!=null?`<div class="tabs" role="group" aria-label="Filter products">${types.map(t=>`<button type="button" data-f="${t}" aria-pressed="${t==f}">${t}</button>`).join('')}</div>`:'')+`<ul class="goods">${R.products.filter(p=>f=='All'||p.type==f).slice(0,n).map(p=>`<li><button type="button" data-prod="${p.id}"><span class="pic">${art(p)}</span><strong>${p.name}</strong><em>${cash(p.price)}</em><small>${inStock(p)}</small></button></li>`).join('')}</ul>`};
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){f=b.dataset.f;draw();$(`[data-f="${f}"]`,el).focus()}});document.addEventListener('rosey-stock',draw);draw()};
 
 /* ---------- booking ---------- */
 const booking=el=>{const B=R.booking,days=[];

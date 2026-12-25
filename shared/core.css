@@ -82,3 +82,18 @@ a{color:inherit}:focus-visible{outline:3px solid #1c5fd1;outline-offset:2px}
 .testcard{display:grid;gap:12px;background:var(--deep);color:#fff;border-radius:12px;padding:18px 20px;font-size:14px}.testcard b{font-size:21px;letter-spacing:.06em;white-space:nowrap}
 .back{min-height:44px;text-align:center;text-decoration:underline}.err:not(:empty){color:#a3180d;font-weight:700}
 .btn:disabled,.qty button:disabled{opacity:.4;cursor:default}
+
+/* picking shirts and the quote half of the basket */
+.deal{background:var(--gold);color:var(--ink);padding:14px 16px;border-radius:var(--r);font-weight:600;margin-bottom:18px}.box .deal{margin:0;font-size:16px}
+.goods small{grid-column:1/-1;font-size:14px;opacity:.8}.light{filter:drop-shadow(0 0 1.5px #0009)}
+.dots{grid-column:1/-1;display:flex;gap:4px;margin-top:4px}.dots i{width:16px;height:16px;border-radius:50%;border:1px solid #0004}
+.more{text-align:center;margin-top:26px}
+.else{display:grid;grid-template-columns:1fr 1.5fr;gap:20px 40px;margin-top:36px;padding:24px;background:var(--soft);border-radius:var(--r)}.else p{margin-top:8px}
+.otherform{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end}.otherform .btn{grid-column:1/-1}
+.otherform label,.styleform>label{font-weight:700}.otherform input,.otherform select,.styleform>label input,.payform textarea{display:block;width:100%;min-height:48px;margin-top:6px;padding:11px 12px;font:inherit;font-size:16px;font-weight:400;color:var(--ink);border:1.5px solid #0006;border-radius:var(--r);background:#fff}
+.styleform{display:grid;gap:16px}.swatches span{min-width:44px;width:44px;height:44px;min-height:44px;padding:0;border:1.5px solid #0005;border-radius:50%}.swatches legend span{all:unset}.swatches input:checked+span{border-color:#0005;box-shadow:0 0 0 3px #fff,0 0 0 6px var(--rust)}
+.sizes{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:10px}.sizes legend{float:left;width:100%;grid-column:1/-1}.sizes label{font-size:15px;text-align:center}.sizes input{display:block;width:100%;height:46px;text-align:center;font-size:16px;border:1.5px solid #0006;border-radius:var(--r);background:#fff;margin-top:3px}
+.pick input:disabled+span{opacity:.35;text-decoration:line-through}
+.half{display:grid;gap:12px}.half+.half{border-top:3px solid var(--ink);padding-top:20px;margin-top:8px}.half h3{font-size:22px}.lines .pic>b{display:grid;place-items:center;height:62px;font-size:30px;opacity:.6}
+.rowacts{display:flex;gap:16px}.rowacts button{min-height:44px;text-decoration:underline}a.back{display:grid;place-items:center}
+@media(max-width:760px){.else{grid-template-columns:1fr}}@media(max-width:480px){.otherform{grid-template-columns:1fr}.else{padding:18px}}
