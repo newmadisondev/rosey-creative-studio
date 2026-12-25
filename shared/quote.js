@@ -10,16 +10,16 @@ try{picks=JSON.parse(localStorage.getItem(store))||[]}catch{}
 picks=Array.isArray(picks)?picks.filter(p=>p&&(p.other||style(p.no in renamed?Object.assign(p,{no:renamed[p.no]}):p))):[];
 const keep=()=>{try{localStorage.setItem(store,JSON.stringify(picks))}catch{} C.save()};
 
-/* a color is [name, one or two shades, [photos], [sizes, when it comes in fewer]] */
+/* a color is [name, one to three shades, [photos], [sizes, when it comes in fewer]] */
 const hue=(s,c)=>s.colors.find(h=>h[0]==c);
-const paint=(s,c)=>{const h=hue(s,c)?.[1]||'#cccccc';return[h.slice(0,7),h.slice(-7)]};
-const draw=(s,c)=>{const[a,b]=paint(s,c),light=parseInt(a.slice(1,3),16)>205&&parseInt(a.slice(3,5),16)>195;
+const paint=(s,c)=>(hue(s,c)?.[1]||'#cccccc').match(/.{7}/g);
+const draw=(s,c)=>{const[a,b=a]=paint(s,c),light=parseInt(a.slice(1,3),16)>205&&parseInt(a.slice(3,5),16)>195;
   return`<svg viewBox="0 0 200 200" aria-hidden="true"${light?' class="light"':''}>${shapes[s.shape](a,b)}</svg>`};
 /* SanMar's photo when the color has one, our drawing when it does not or the photo fails to load */
 const art=(s,c,big,n=0)=>{const f=hue(s,c)?.[2][n];
   return f?`<img src="${big?B.photos:B.photos.replace('mresjpg','catl')}${f}" alt=""${big==0?' loading="lazy"':''} width="300" height="450" data-no="${s.no}" data-c="${esc(c)}">`:draw(s,c)};
 addEventListener('error',e=>{const d=e.target.dataset;if(e.target.tagName=='IMG'&&d.no)e.target.outerHTML=draw(B.styles.find(s=>s.no==d.no),d.c)},true);
-const dot=(s,c)=>{const[a,b]=paint(s,c);return`background:linear-gradient(135deg,${a} 50%,${b} 50%)`};
+const dot=(s,c)=>{const[a,b=a,d]=paint(s,c);return d?`background:linear-gradient(135deg,${a} 40%,${b} 40% 65%,${d} 65%)`:`background:linear-gradient(135deg,${a} 50%,${b} 50%)`};
 const spread=(l,n)=>l.length<=n?l:Array.from({length:n},(_,i)=>l[Math.round(i*(l.length-1)/(n-1))]);
 const count=p=>Object.values(p.sizes||{}).reduce((a,b)=>a+b,0);
 const title=p=>p.other?p.other:`${style(p).brand} ${style(p).name}`;
@@ -28,7 +28,7 @@ const detail=p=>[p.other?B.suppliers[p.from].name:'Style '+p.no+', SanMar',p.col
 /* ---------- the list ---------- */
 document.querySelectorAll('[data-blanks]').forEach((el,at)=>{
   const few=+el.dataset.blanks||16, types=['All',...new Set(B.styles.map(s=>s.type))]; let f='All', all=false, q='';
-  const card=s=>`<li><button type="button" data-style="${s.no}"><span class="pic">${art(s,s.colors[s.show][0],0)}</span><strong>${s.brand} ${s.name}</strong><small>${s.no} · ${s.colors.length} colors</small><span class="dots" aria-hidden="true">${spread(s.colors,7).map(c=>`<i style="${dot(s,c[0])}"></i>`).join('')}</span></button></li>`;
+  const card=s=>`<li><button type="button" data-style="${s.no}"><span class="pic${s.shape=='cap'?' top':''}">${art(s,s.colors[s.show][0],0)}</span><strong>${s.brand} ${s.name}</strong><small>${s.no} · ${s.colors.length} colors</small><span class="dots" aria-hidden="true">${spread(s.colors,7).map(c=>`<i style="${dot(s,c[0])}"></i>`).join('')}</span></button></li>`;
   const list=()=>{const w=q.toLowerCase().split(/\s+/).filter(Boolean), l=B.styles.filter(s=>(f=='All'||s.type==f)&&w.every(x=>`${s.no} ${s.brand} ${s.name} ${s.type}`.toLowerCase().includes(x))), cut=f=='All'&&!all&&!q?few:999;
     el.querySelector('.found').innerHTML=`<p class="count" role="status">${q?`${l.length} ${l.length==1?'style':'styles'} found`:''}</p>${l.length?`<ul class="goods blanks">${l.slice(0,cut).map(card).join('')}</ul>`:'<p>Nothing matches that. Try a style number, or add it below.</p>'}
     ${l.length>cut?`<p class="more"><button type="button" class="btn ghost" data-all>Show all ${l.length} styles</button></p>`:''}`;
@@ -54,10 +54,10 @@ document.querySelectorAll('[data-blanks]').forEach((el,at)=>{
 
 /* ---------- one style ---------- */
 const openStyle=(no,i)=>{const s=B.styles.find(s=>s.no==no), was=picks[i], known=was&&hue(s,was.color);
-  const first=was?(known?was.color:s.colors[s.show][0]):s.colors[s.show][0], view=(f,v)=>/back/i.test(f)?'From the back':/_model_/.test(f)?'On a person':/flat/i.test(f)?'Laid flat':/detail/.test(f)?'Side':/front/.test(f)?'Front':'Photo '+(v+1);
+  const first=was?(known?was.color:s.colors[s.show][0]):s.colors[s.show][0], view=(f,v)=>/back/i.test(f)?'From the back':/_model_/.test(f)?'On a person':/flat/i.test(f)?'Laid flat':/detail|left|right/i.test(f)?'From the side':/front/.test(f)?'Front':'Photo '+(v+1);
   const sizes=(c,had={})=>`<legend>How many of each size?</legend>${(hue(s,c)[3]||s.sizes).map((z,n)=>`<label>${z}<input type="number" id="z-${n}" name="z" data-z="${z}" min="0" max="999" step="1" inputmode="numeric" value="${had[z]||''}" placeholder="0"></label>`).join('')}`;
   const pic=(c,n=0)=>{const f=hue(s,c)[2];return art(s,c,1,n)+(f.length>1?`<span class="views">${f.map((_,v)=>`<button type="button" data-view="${v}" aria-pressed="${v==n}">${view(_,v)}</button>`).join('')}</span>`:'')};
-  box.innerHTML=`<div class="in prod"><div class="pic">${pic(first)}</div>${X}<h2>${s.brand} ${s.name}</h2><p>${s.about} Style ${s.no}.</p>
+  box.innerHTML=`<div class="in prod"><div class="pic${s.shape=='cap'?' top':''}">${pic(first)}</div>${X}<h2>${s.brand} ${s.name}</h2><p>${s.about}</p><p class="fine">SanMar lists it as: ${s.full}</p>
     <form class="styleform"><fieldset class="pick swatches"><legend>Color: <span class="cname">${first}</span></legend><div>${s.colors.map(([c],n)=>`<label title="${c}"><input type="radio" name="color" id="c-${n}" value="${c}"${c==first?' checked':''} aria-label="${c}"><span style="${dot(s,c)}"></span></label>`).join('')}</div></fieldset>
     <label>Want a different color?<input id="c-other" name="another" maxlength="80" value="${was&&!known?esc(was.color):''}"></label>
     <fieldset class="sizes">${sizes(first,was?.sizes)}</fieldset>
@@ -79,7 +79,7 @@ const openStyle=(no,i)=>{const s=B.styles.find(s=>s.no==no), was=picks[i], known
 };
 
 /* ---------- the quote half of the basket ---------- */
-const row=(p,i)=>`<li><span class="pic">${p.other?'<b aria-hidden="true">?</b>':art(style(p),p.color)}</span><span><strong>${esc(title(p))}</strong>${detail(p).map(esc).join('<br>')}<span class="rowacts">${p.other?'':`<button type="button" data-edit="${i}">Change</button>`}<button type="button" data-drop="${i}">Remove</button></span></span></li>`;
+const row=(p,i)=>`<li><span class="pic${!p.other&&style(p).shape=='cap'?' top':''}">${p.other?'<b aria-hidden="true">?</b>':art(style(p),p.color)}</span><span><strong>${esc(title(p))}</strong>${detail(p).map(esc).join('<br>')}<span class="rowacts">${p.other?'':`<button type="button" data-edit="${i}">Change</button>`}<button type="button" data-drop="${i}">Remove</button></span></span></li>`;
 window.ROSEY_QUOTE={ size:()=>picks.length,
   html:()=>picks.length?`<section class="half"><h3>Shirts for a quote</h3><ul class="lines">${picks.map(row).join('')}</ul><p class="deal">${B.note}</p><button type="button" class="btn" data-ask>Submit for quote</button><p class="fine">No payment now. Maryrose will reply with a price.</p></section>`:'' };
 
