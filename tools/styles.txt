@@ -1,0 +1,93 @@
+# The styles shown under "Pick your shirts", in order. One per line:
+# SanMar style number | name | type | drawing to fall back on | description | S&S page, when S&S carries it too
+BC3001 | Jersey tee | Tees | tee | Soft, light and fitted. 4.2 oz ring-spun cotton. | p/bella/3001
+1717 | Garment-dyed tee | Tees | tee | Heavy, washed and broken in. 6.1 oz ring-spun cotton. | p/comfort_colors/1717
+18500 | Heavy Blend hoodie | Sweatshirts | hoodie | The classic pullover hoodie. 8 oz cotton and polyester. | p/gildan/18500
+BC3001Y | Youth jersey tee | Kids | tee | The kids’ match for the Bella+Canvas 3001. 4.2 oz ring-spun cotton.
+112 | Trucker cap | Hats | cap | The trucker cap everyone asks for. Great with embroidery. | p/richardson/112
+BG424 | Cotton canvas tote | Bags | tote | Sturdy 12 oz canvas, 16.5 inches wide with a flat bottom.
+K500 | Silk Touch polo | Polos | polo | Good for embroidery and staff shirts. 5 oz pique.
+BC6400 | Women’s relaxed tee | Women’s | tee | An easy, relaxed fit. 4.2 oz ring-spun cotton.
+5000 | Heavy Cotton tee | Tees | tee | The dependable one for teams and events. 5.3 oz cotton. | p/gildan/5000
+64000 | Softstyle tee | Tees | tee | Softer and lighter than the Heavy Cotton. 4.5 oz ring-spun cotton.
+PC54 | Core Cotton tee | Tees | tee | A sturdy everyday tee in a wide range of sizes. 5.4 oz cotton.
+DT6000 | Very Important Tee | Tees | tee | Soft and light, and it holds a print well. 4.3 oz ring-spun cotton.
+DT104 | Perfect Weight tee | Tees | tee | An easy everyday weight. 4.3 oz ring-spun cotton.
+PC450 | Fan Favorite tee | Tees | tee | A soft ring-spun tee, 4.5 oz.
+PC55 | Core Blend tee | Tees | tee | Half cotton, half polyester, and hard-wearing. 5.5 oz.
+DT5000 | Concert Tee | Tees | tee | A light 4.3 oz tee with a concert-shirt feel.
+DM130 | Perfect Tri tee | Tees | tee | A very soft blend of three yarns. 4.5 oz.
+BC3413 | Triblend tee | Tees | tee | Light, drapey and heathered. 3.8 oz.
+NL3600 | Cotton tee | Tees | tee | Fitted and smooth. 4.3 oz ring-spun cotton.
+NL6210 | CVC tee | Tees | tee | A soft cotton and recycled polyester blend. 4.3 oz.
+2000 | Ultra Cotton tee | Tees | tee | A heavier cotton tee. 6 oz.
+6030 | Garment-dyed pocket tee | Tees | tee | The heavy, washed tee with a chest pocket. 6.1 oz.
+ST350 | Competitor tee | Tees | tee | A light polyester sports tee that wicks moisture.
+BC3480 | Jersey tank | Tees | tee | A fitted tank. 4.2 oz ring-spun cotton.
+BC3501 | Long sleeve jersey tee | Long sleeve | crew | Soft and fitted with ribbed cuffs. 4.2 oz.
+6014 | Garment-dyed long sleeve | Long sleeve | crew | Heavy, washed and relaxed. 6.1 oz.
+PC54LS | Long sleeve Core Cotton tee | Long sleeve | crew | The everyday 5.4 oz tee with long sleeves.
+5400 | Heavy Cotton long sleeve | Long sleeve | crew | Dependable 5.3 oz cotton with ribbed cuffs.
+ST350LS | Long sleeve Competitor tee | Long sleeve | crew | A light polyester sports tee that wicks moisture.
+DT6002 | Women’s Very Important Tee | Women’s | tee | Soft and light. 4.3 oz ring-spun cotton.
+DM108L | Women’s Perfect Blend tee | Women’s | tee | A soft cotton and polyester blend. 4.3 oz.
+LPC54 | Women’s Core Cotton tee | Women’s | tee | The everyday 5.4 oz tee, shaped for women.
+BC8800 | Women’s flowy racerback tank | Women’s | tee | Light and drapey with a racer back.
+L500 | Women’s Silk Touch polo | Women’s | polo | The women’s match for the K500 polo. 5 oz pique.
+LST350 | Women’s Competitor tee | Women’s | tee | A light polyester sports tee that wicks moisture.
+5000B | Youth Heavy Cotton tee | Kids | tee | The kids’ match for the Gildan 5000. 5.3 oz cotton. | p/gildan/5000b
+PC54Y | Youth Core Cotton tee | Kids | tee | The kids’ match for the PC54. 5.4 oz cotton.
+64000B | Youth Softstyle tee | Kids | tee | Soft 4.5 oz ring-spun cotton.
+DT6000Y | Youth Very Important Tee | Kids | tee | Soft and light. 4.3 oz ring-spun cotton.
+YST350 | Youth Competitor tee | Kids | tee | A light polyester sports tee that wicks moisture.
+18500B | Youth Heavy Blend hoodie | Kids | hoodie | A warm 8 oz hoodie with no drawcord.
+PC78YH | Youth Core Fleece hoodie | Kids | hoodie | A midweight 7.8 oz hoodie with no drawcord.
+BC3001T | Toddler jersey tee | Kids | tee | Soft 4.2 oz ring-spun cotton in toddler sizes.
+CAR54T | Toddler Core Cotton tee | Kids | tee | Everyday 5.4 oz cotton in toddler sizes.
+RS3321 | Toddler fine jersey tee | Kids | tee | Soft 4.5 oz ring-spun cotton in toddler sizes.
+RS4400 | Baby rib bodysuit | Kids | tee | A soft snap bodysuit. 5 oz ring-spun cotton.
+CAR54I | Infant Core Cotton tee | Kids | tee | Everyday 5.4 oz cotton in baby sizes.
+18000 | Heavy Blend crewneck | Sweatshirts | crew | A plain, warm crewneck. 8 oz cotton and polyester. | p/gildan/18000
+BC3719 | Sponge fleece hoodie | Sweatshirts | hoodie | Softer and more fitted than most hoodies. 8 oz fleece. | p/bella/3719
+1566 | Garment-dyed crewneck | Sweatshirts | crew | A heavy, washed crewneck. 9.5 oz.
+1567 | Garment-dyed hoodie | Sweatshirts | hoodie | A heavy, washed hoodie. 9.5 oz.
+PC78H | Core Fleece hoodie | Sweatshirts | hoodie | Midweight and warm, in sizes up to 6XL. 7.8 oz fleece.
+PC78 | Core Fleece crewneck | Sweatshirts | crew | A midweight crewneck. 7.8 oz fleece.
+DT6100 | V.I.T. fleece hoodie | Sweatshirts | hoodie | A smooth cotton face that prints well. 8.3 oz.
+DT6104 | V.I.T. fleece crewneck | Sweatshirts | crew | A smooth cotton face that prints well. 8.3 oz.
+BC3901 | Raglan sweatshirt | Sweatshirts | crew | Soft sponge fleece with raglan sleeves. 8 oz.
+PC90H | Essential Fleece hoodie | Sweatshirts | hoodie | A heavier hoodie at a friendly price. 9 oz.
+PC78ZH | Core Fleece zip hoodie | Sweatshirts | hoodie | A midweight full-zip hoodie. 7.8 oz.
+18600 | Heavy Blend zip hoodie | Sweatshirts | hoodie | A warm full-zip hoodie. 8 oz.
+ST254 | Pullover hoodie | Sweatshirts | hoodie | A heavy hoodie with a three-panel hood. 9 oz.
+K540 | Silk Touch Performance polo | Polos | polo | Wicks moisture and resists snags.
+K100 | Core Classic pique polo | Polos | polo | A light everyday polo. 4.4 oz pique.
+K110 | Dry Zone mesh polo | Polos | polo | A breathable polyester mesh polo with sun protection.
+ST650 | Micropique Sport-Wick polo | Polos | polo | A smooth, light sports polo. 3.8 oz.
+8800 | DryBlend polo | Polos | polo | A soft jersey polo. 6 oz cotton and polyester.
+C402 | Snapback trucker cap | Hats | cap | A mesh-back cap with an adjustable snapback.
+115 | Low-profile trucker cap | Hats | cap | A lower-crowned version of the 112.
+168 | Seven-panel trucker cap | Hats | cap | A tall front panel and a flat bill.
+CP90 | Knit cap | Hats | cap | A warm cuffed beanie, easy to embroider.
+CT104597 | Watch cap | Hats | cap | A stretchy rib-knit beanie.
+CP80 | Six-panel twill cap | Hats | cap | A structured cotton cap with a hook-and-loop closure.
+C914 | Unstructured twill cap | Hats | cap | A soft, low-profile cotton cap.
+CP78 | Washed twill cap | Hats | cap | A soft, washed cotton cap with a casual look.
+NE205 | Snapback trucker cap | Hats | cap | A five-panel trucker with a high crown.
+C865 | Flexfit cap | Hats | cap | A structured stretch-fit cap.
+C948 | Bucket hat | Hats | cap | An outdoor sun hat with a chin cord.
+BG1500 | Core cotton tote | Bags | tote | A simple flat tote, 15 inches wide. 4 oz cotton.
+BG426 | Over-the-shoulder canvas tote | Bags | tote | A deep 12 oz canvas tote with long handles.
+BG429 | Two-tone canvas tote | Bags | tote | A 12 oz canvas tote with a front pocket.
+BG421 | Beach Wash tote | Bags | tote | Washed 12 oz cotton with long handles.
+B0750 | Essential tote | Bags | tote | Tough polyester with a side pocket.
+BG614 | Sweatshirt cinch pack | Bags | tote | A fleece drawstring bag with a front pocket.
+A500 | Full-length apron | Aprons and more | tote | A 7 oz cotton apron with two pockets.
+A510 | Medium apron | Aprons and more | tote | A shorter cotton apron with three pouch pockets.
+A600 | Two-pocket bib apron | Aprons and more | tote | A 7 oz twill apron, 30 inches long.
+PT38 | Rally towel | Aprons and more | tote | A cotton terry towel, 11 by 18 inches.
+BP78 | Sweatshirt blanket | Aprons and more | tote | A soft fleece blanket, 50 by 60 inches.
+F217 | Value Fleece jacket | Jackets | crew | A soft midweight fleece with zip pockets.
+L217 | Women’s Value Fleece jacket | Jackets | crew | The women’s match for the F217 fleece.
+J317 | Core Soft Shell jacket | Jackets | crew | Sheds wind and light rain. Good with embroidery.
+J333 | Torrent waterproof jacket | Jackets | hoodie | A fully seam-sealed rain jacket with a hood.
